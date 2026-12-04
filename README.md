@@ -1,4 +1,6 @@
 # Huffman-Coding
+## DEVELOPED BY : ASHWIN BAALAJI V K
+## REG NO : 212225230026
 ## Aim
 To implement Huffman coding to compress the data using Python.
 
@@ -7,58 +9,81 @@ To implement Huffman coding to compress the data using Python.
 
 ## Algorithm:
 ### Step1:
-<br>
-
+Get the input string.
 
 ### Step2:
-<br>
+Create tree nodes.
 
 ### Step3:
-<br>
+Main function to implement huffman coding.
 
 ### Step4:
-<br>
+calculate frequency of occurence.
 
 ### Step5:
-<br>
-
+print the characters and its huffmancode.
  
 ## Program:
 
 ``` Python
 # Get the input String
+input_string = "ASHWIN"
 
-
-
+# Calculate frequency of each character in the input string
+frequency = {}
+for char in input_string:
+    if char in frequency:
+        frequency[char] += 1
+    else:
+        frequency[char] = 1
 # Create tree nodes
-
+#  Create tree nodes
+nodes = [[char, freq] for char, freq in frequency.items()]
 
 
 # Main function to implement huffman coding
 
+while len(nodes) > 1:
+    # Sort nodes based on frequency
+    nodes = sorted(nodes, key=lambda x: x[1])
+
+    # Pick two smallest nodes
+    left = nodes.pop(0)
+    right = nodes.pop(0)
+
+    # Create a new node with combined frequency
+    new_node = [[left, right], left[1] + right[1]]
+    nodes.append(new_node)
+
+# The final node is the Huffman tree
+huffman_tree = nodes[0]
 
 
 # Calculate frequency of occurrence
 
+huffman_codes = {}
 
+def generate_codes(tree, code=""):
+    if isinstance(tree[0], str):  # If it's a leaf node
+        huffman_codes[tree[0]] = code
+    else:  # If it's an internal node, recurse
+        generate_codes(tree[0][0], code + "0")
+        generate_codes(tree[0][1], code + "1")
 
-
+generate_codes(huffman_tree)
 # Print the characters and its huffmancode
-
-
-
-
+print("Character | Huffman Code")
+print("-------------------------")
+for char, code in huffman_codes.items():
+    print(f"    {char}    |    {code}")
 
 ```
 ## Output:
 
 ### Print the characters and its huffmancode
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+
+<img width="252" height="181" alt="Screenshot 2026-12-04 104404" src="https://github.com/user-attachments/assets/2e8649cd-d5ef-4b46-a5b9-ea3be3cdb2df" />
+
 
 
 
